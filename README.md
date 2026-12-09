@@ -75,6 +75,16 @@ Have the lab's quality manager check the app against the standards and the lab's
 
 ## Changes
 
+- **1.2.9**: "Datum" wording replaced: offsets are measured from the "Offsets measured from" line; columns read Offset (m) and From run edge (m).
+- **1.2.8**: "Ch exact" column removed from the report; set-out chainage = from ± into, to the nearest metre. Page 1 tightens its spacing automatically so it stays on one A4 page with many sites.
+- **1.2.7**: MDD selection on the report explained as five numbered steps matching the table columns, with a worked check of group 1.
+- **1.2.6**: Lots section starts collapsed (count, unsaved count, Next lot, Show lots); list scrolls when long.
+- **1.2.5**: Lots list moved onto the first page under the field guide (open, next lot, new job, import, select and save, delete, clear all); header Lots button removed.
+- **1.2.4**: "Lots on this phone" card on the first page with Lots and Clear all (same warning).
+- **1.2.3**: Clear all in Lots, with a warning that lists any lots not yet saved and a "Save all as HTML first" option.
+- **1.2.2**: Report is two A4 pages: page 1 details and all workings, page 2 a large labelled lot plan (callout with chainage and offset for every site, MDD sites highlighted), run details and a set-out list.
+- **1.2.1**: MDD selection on the report laid out like the sites table, with every step (group bounds, n, r, r × n, pick) and the MDD site's set-out.
+- **1.2.0**: MDD samples for nuclear density: the sites are split into groups of neighbouring sites and one is picked at random in each (stratified). The random number and working for each pick are printed on the report; re-picks are recorded.
 - **1.1.9**: Re-pick random numbers works straight away (no warning or reason); each earlier draw is still listed on the report as re-picked.
 - **1.1.8**: Report buttons all the same green.
 - **1.1.7**: "Re-pick random numbers" button on the Sites section: needs a reason, moves every site, and the earlier draw and reason are printed on the report.

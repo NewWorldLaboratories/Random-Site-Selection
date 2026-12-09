@@ -14,6 +14,7 @@
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Random Site Locator</title>
+<meta name="claude:search" content="Field app for drawing random test and core locations on road and earthworks lots to WA 0.1 and AS 1289.1.4.1/1.4.2. A technician enters the lot runs, widths and exclusions, sees the sites on a to-scale plan, picks MDD samples for nuclear density, and prints a one-page A4 report with all workings. Also called random site selection or random stratified sampling.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -133,6 +134,8 @@ a.btn{text-decoration:none}
 .wcell:focus{border-style:solid}
 .wcell.meas,.meas-key{background:var(--warn-soft);border-color:var(--warn);color:var(--ink)}
 .meas-key{padding:0 4px;border-radius:4px;border:1px solid var(--warn)}
+.mddbox{display:grid;gap:8px;border-top:1px dashed var(--line);padding-top:12px}.mddpill{font-size:.62rem;padding:1px 6px;vertical-align:1px}
+.btn.danger{color:#B3261E}
 .excl{border:1.5px dashed var(--hatch);border-radius:var(--r);padding:12px;display:grid;gap:10px}
 #lotSummary{display:grid;gap:12px;min-width:0}
 .lotgrid,.lotform{display:grid;gap:18px;min-width:0}.lotside{min-width:0}
@@ -159,7 +162,7 @@ svg .st{fill:var(--brand);stroke:#FFFFFF;stroke-width:1.5} svg .st.mv{fill:var(-
 svg .stt{fill:#FFFFFF;font:600 10px var(--f-mono);text-anchor:middle;dominant-baseline:central} svg .stt.dn{fill:#0C272E}
 svg .tk{stroke:var(--muted);stroke-width:1} svg .tt{fill:var(--muted);font:10px var(--f-mono)}
 svg .lt{fill:var(--ink);font:600 12px var(--f-body)} svg .ltm{fill:var(--muted);font:10px var(--f-mono)}
-svg .slt{fill:#FFFFFF;fill-opacity:.6;font:600 9px var(--f-mono)} svg .dtm{stroke:var(--brand);stroke-width:3} svg .lnm{fill:#FFFFFF;fill-opacity:.85;font:600 11px var(--f-body)} svg .mwl{stroke:#F2A60C;stroke-width:3;stroke-linecap:round} svg .mws{fill:#F2A60C;fill-opacity:.55} svg .mwt{fill:var(--warn);font:700 10px var(--f-mono)}
+svg .slt{fill:#FFFFFF;fill-opacity:.6;font:600 9px var(--f-mono)} svg .mddr{fill:none;stroke:#FFFFFF;stroke-width:2.5;stroke-dasharray:3 2} svg .dtm{stroke:var(--brand);stroke-width:3} svg .lnm{fill:#FFFFFF;fill-opacity:.85;font:600 11px var(--f-body)} svg .mwl{stroke:#F2A60C;stroke-width:3;stroke-linecap:round} svg .mws{fill:#F2A60C;fill-opacity:.55} svg .mwt{fill:var(--warn);font:700 10px var(--f-mono)}
 
 /* tables */
 .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
@@ -214,7 +217,7 @@ tr:last-child td{border-bottom:0}
 /* lots sheet */
 .scrim{position:fixed;inset:0;background:rgba(6,18,22,.55);z-index:30;display:grid;align-items:end;justify-items:center}
 .sheet{background:var(--surface);width:100%;max-width:680px;max-height:88vh;overflow:auto;border-radius:14px 14px 0 0;padding:16px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:grid;gap:12px}
-.joblist{display:grid;gap:8px}
+.joblist{display:grid;gap:8px}.lotscroll{max-height:360px;overflow-y:auto;padding-right:2px}#lotsCard .job{padding:6px 10px}#lotsCard .job small{font-size:.78rem}
 .daylabel{font:600 .78rem var(--f-body);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:4px}
 .job{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:var(--r);padding:10px 12px}
 .job input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--accent)}
@@ -243,7 +246,7 @@ tr:last-child td{border-bottom:0}
   <div class="wrap">
     <div class="bar">
       <div class="brand"><img class="logo-l" src="data:image/png;base64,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" alt="New World Laboratories"><img class="logo-d" src="data:image/png;base64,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" alt="New World Laboratories"><div><em>New World Laboratories</em><b>Random Site Locator</b><small id="jobName"></small></div></div>
-      <a class="btn small ghost" id="btnHelp" href="guide.html" target="_blank" rel="noopener" data-act="guide">Help</a><button class="btn small" id="btnJobs" type="button">Lots <span class="badge" id="lotCount">0</span></button>
+      <a class="btn small ghost" id="btnHelp" href="guide.html" target="_blank" rel="noopener" data-act="guide">Help</a>
     </div>
     <nav class="steps" id="steps" aria-label="Steps"></nav>
   </div>
@@ -258,7 +261,7 @@ tr:last-child td{border-bottom:0}
 
 <script>
 "use strict";
-const APP_VERSION="1.1.9";
+const APP_VERSION="1.2.9";
 const LOGO="data:image/png;base64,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";
 /* ---------- standards ---------- */
 const METHODS = {
@@ -270,7 +273,7 @@ const METHODS = {
     note:"Site is r₁ along the lot length and r_w across the width at that point (cl 4.1.1). Duplicate sites are discarded and redrawn (cl 4.3.1 note)." },
   "AS1414": { std:"AS 1289.1.4.1", title:"AS 1289.1.4.1", sub:"Random number method · cl 3.2", strat:false, weight:"length",
     clauseArea:"cl 3.2 Selection of test and sampling sites", clauseQty:"cl 3.3 Sampling by time, tonnage or volume",
-    note:"Longitudinal distance = r₁ × L from the start chainage; lateral distance = r_w × Wₙ from the datum edge, where Wₙ is the width at that chainage excluding edge distances (cl 3.2(d))." },
+    note:"Longitudinal distance = r₁ × L from the start chainage; lateral distance = r_w × Wₙ from the near edge, where Wₙ is the width at that chainage excluding edge distances (cl 3.2(d))." },
   "AS1442": { std:"AS 1289.1.4.2", title:"AS 1289.1.4.2", sub:"Stratified random number method · cl 3.2–3.4", strat:true, weight:"length",
     clauseArea:"cl 3.2–3.4 Stratified longitudinal location", clauseQty:"cl 3.5 Stratified by time, tonnage or volume",
     note:"Length divided into N strata of S = L / N. Each site is r₁ × S from the start of its stratum; lateral r_w × Wₙ with width not stratified (cl 3.3.2.2)." }
@@ -284,7 +287,7 @@ function rndInt(lo,hi){ const a=new Uint32Array(1); crypto.getRandomValues(a); r
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);
 
 /* ---------- state ---------- */
-let jobs={}, S=null, step="job", armed=false, zoom=1, pendingDelete=null, sel=new Set();
+let jobs={}, S=null, step="job", armed=false, zoom=1, pendingDelete=null, pendingClear=false, lotsOpen=false, sel=new Set();
 const today=()=>{ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
 function blankJob(){
   return { id:uid(), created:new Date().toISOString(), updated:new Date().toISOString(),
@@ -293,7 +296,7 @@ function blankJob(){
     exclJoint:"0.3", exclEnd:"0.5", n:"",
     lanes:[{id:uid(),name:"Paver run 1",start:"",end:"",width:"",dOff:"0"}],
     exclusions:[], qty:{kind:"Tonnage",unit:"t",total:"",startClock:""},
-    subset:{on:false,k:"3",label:"MDD / lab sample"},
+    subset:{on:false,k:"3",label:"MDD / lab sample"}, mdd:{k:"3"},
     draws:[], photo:null, photoW:0, photoH:0, cal:blankCal(), field:{} };
 }
 function blankCal(){ return {pts:[],side:"1",shift:"0",stretch:"1",opacity:"0.85"}; }
@@ -307,7 +310,7 @@ function exampleJob(){
   drawSites(j,"");
   return j;
 }
-function normalise(j){ j.basis="area"; if(j.subset) j.subset.on=false; j.cal=j.cal||blankCal(); j.field=j.field||{}; j.draws=j.draws||[]; j.subset=j.subset||{on:false,k:"3",label:"MDD / lab sample"}; j.qty=j.qty||{kind:"Tonnage",unit:"t",total:"",startClock:""}; delete j.marks; return j; }
+function normalise(j){ j.basis="area"; j.mdd=j.mdd||{k:"3"}; if(j.subset) j.subset.on=false; j.cal=j.cal||blankCal(); j.field=j.field||{}; j.draws=j.draws||[]; j.subset=j.subset||{on:false,k:"3",label:"MDD / lab sample"}; j.qty=j.qty||{kind:"Tonnage",unit:"t",total:"",startClock:""}; delete j.marks; return j; }
 
 /* ---------- storage: IndexedDB on this device (falls back to localStorage) ---------- */
 const DBN="nwl-random-sites", ST="lots", LS="nwl.rsl.lots", LS_CUR="nwl.rsl.cur";
@@ -336,6 +339,8 @@ function persist(j){
   else { try{ localStorage.setItem(LS,JSON.stringify(jobs)); done(true); }catch(e){ done(false); } }
   try{ localStorage.setItem(LS_CUR,S.id); }catch(e){}
 }
+function markSaved(list){ list.forEach(j=>{ j.savedAt=j.updated; persist(j); }); }
+const unsavedLots=()=>Object.values(jobs).filter(x=>x.draws&&x.draws.length&&!(x.savedAt&&x.savedAt>=x.updated));
 function removeStored(id){ if(idb){ try{ idb.transaction(ST,"readwrite").objectStore(ST).delete(id); }catch(e){} } else { try{ localStorage.setItem(LS,JSON.stringify(jobs)); }catch(e){} } }
 function save(){ S.updated=new Date().toISOString(); jobs[S.id]=S; clearTimeout(saveT); saveT=setTimeout(()=>persist(S),300); }
 function flush(){ if(saveT){ clearTimeout(saveT); saveT=null; persist(S); } }
@@ -446,6 +451,16 @@ function isStale(j=S){ const d=curDraw(j); if(!d) return false; return d.method!
 const liveDraw=(j=S)=>isStale(j)?null:curDraw(j);
 const STALE_MSG="The number of sites or the method changed. New sites are drawn as soon as the lot details are complete. The earlier draw stays on the report.";
 const STALE_HEAD="New sites needed";
+/* ---------- MDD samples (nuclear density): stratified random pick, one site per group of consecutive sites ---------- */
+const isNuke=j=>/nuclear/i.test((j&&j.job&&j.job.testType)||"");
+function mddK(j){ const k=Math.round(num(j&&j.mdd&&j.mdd.k)); return isFinite(k)&&k>0?k:0; }
+function mddGroups(N,k){ const out=[]; for(let g=1;g<=k;g++){ const a=Math.floor((g-1)*N/k)+1, b=Math.floor(g*N/k); out.push({g,from:a,to:b,size:b-a+1}); } return out; }
+function drawMDD(j,d,reason){ const k=mddK(j); if(!d||!isNuke(j)||!k||k>d.N) return false;
+  if(d.mdd) (d.mddPrev=d.mddPrev||[]).push({at:d.mdd.at,k:d.mdd.k,picks:d.mdd.groups.map(x=>x.pick),reason:reason||""});
+  d.mdd={at:new Date().toISOString(),k,N:d.N,groups:mddGroups(d.N,k).map(x=>{ const r=rnd(); return Object.assign({},x,{r,pick:x.from+Math.floor(r*x.size)}); })};
+  return true; }
+const mddOf=(j,d)=>(d&&d.mdd&&isNuke(j)&&d.mdd.N===d.N&&d.mdd.k===mddK(j))?d.mdd:null;
+const isMdd=(j,d,no)=>{ const m=mddOf(j,d); return !!(m&&m.groups.some(x=>x.pick===no)); };
 function drawSites(j,reason){
   const g=geometry(j); if(g.errs.length) return false;
   const m=METHODS[j.method], N=g.N, out={at:new Date().toISOString(),reason:reason||"",method:j.method,basis:j.basis,N,sig:lotSig(j),wsig:widthSig(j),sites:[],log:[],strata:[]};
@@ -464,7 +479,7 @@ function drawSites(j,reason){
     if(!m.strat) out.sites.sort((a,b)=>a.u-b.u).forEach((s,k)=>s.no=k+1);
     if(m.strat) for(let k=1;k<=N;k++){ const a=mapU(g,(k-1)*g.S+1e-9), b=mapU(g,k*g.S-1e-9); out.strata.push({no:k,fromLane:a.lane.name,from:a.ch,toLane:b.lane.name,to:b.ch}); }
     out.U=g.U; out.S=g.S; out.L=g.Ltot; out.A=g.Atot; }
-  if(j.subset.on){ const k=Math.max(1,Math.round(num(j.subset.k))||3); out.subset=[]; for(let a=1;a<=N;a+=k) out.subset.push(rndInt(a,Math.min(N,a+k-1))); out.subsetK=k; }
+  if(isNuke(j)&&mddK(j)) drawMDD(j,out,"");
   j.draws.push(out); j.field={};
   return true;
 }
@@ -477,11 +492,11 @@ function eff(s,f,j=S){ const e=num(j.exclJoint)||0, mw=num(f.measW); let offL=s.
 /* ---------- schematic ---------- */
 function schW(){ const m=document.getElementById("lotSummary")||document.getElementById("main"); const w=m?m.clientWidth:400; return Math.max(280,Math.min(1000,Math.round(document.getElementById("lotSummary")?w:w-66))); }
 function niceStep(range){ const raw=range/8, p=Math.pow(10,Math.floor(Math.log10(raw))); const n=raw/p; return (n<1.5?1:n<3.5?2:n<7.5?5:10)*p; }
-function schematicSVG(j,g,d,compact,Wpx){
+function schematicSVG(j,g,d,compact,Wpx,minHx,lab){
   if(!g||g.qty||!g.lanes.length) return "";
   // Plan view: every run sits at its real offset from the datum. Same scale both ways when it fits;
   // a long thin lot has its widths exaggerated (stated on the drawing); a deep lot is shrunk to fit.
-  const W=Wpx||1000, narrow=W<600, pad=narrow?6:16, top=compact?8:22, capH=compact?180:(narrow?300:340), nL=g.lanes.length, minH=compact?Math.max(64,nL*28):Math.max(narrow?80:90,nL*(narrow?40:38));
+  const W=Wpx||1000, narrow=W<600, pad=narrow?6:16; let top=compact?8:22; const capH=minHx?Math.max(340,minHx*2):compact?180:(narrow?300:340), nL=g.lanes.length, minH=minHx||(compact?Math.max(64,nL*28):Math.max(narrow?80:90,nL*(narrow?40:38)));
   const fld=no=>(j.field&&j.field[no])||{};
   const lo=Math.min(...g.lanes.map(L=>L.lo)), hi=Math.max(...g.lanes.map(L=>L.hi)), rng=hi-lo||1;
   const mDep={}; if(d) d.sites.forEach(st=>{ const L=g.lanes.find(l=>l.id===st.lane), mw=num(fld(st.no).measW); if(L&&isFinite(mw)) mDep[L.id]=Math.max(mDep[L.id]||0,L.dOff+mw); });
@@ -491,10 +506,15 @@ function schematicSVG(j,g,d,compact,Wpx){
   if(depth*ky>capH){ ky=capH/depth; kx=ky; }                 // deep lot: shrink both, keep it square
   let ex=1; if(depth*ky<minH){ ky=minH/depth; ex=ky/kx; }       // long thin lot: exaggerate widths
   const dw=rng*kx, x0=pad+(avail-dw)/2, x=c=>x0+(c-lo)*kx, yd=o=>top+(o-dMin)*ky;
+  // labelled plan (report page 2): a callout above the lot for every site, stacked in tiers so none overlap
+  const LW=76, LH=24, callouts=[];
+  if(lab&&d){ const lastX=[]; d.sites.map(st=>({st,X:x(eff(st,fld(st.no),j).ch)})).sort((a,b)=>a.X-b.X).forEach(o=>{ const cx=Math.min(W-pad-LW/2,Math.max(pad+LW/2,o.X));
+      let t=0; while(lastX[t]!=null&&cx-lastX[t]<LW+4) t++; lastX[t]=cx; callouts.push({st:o.st,X:o.X,cx,t}); });
+    top=22+(Math.max(0,...callouts.map(c=>c.t))+1)*(LH+6)+12; }
   const hasM=Object.keys(mDep).length>0, yBot=yd(dMax), yLab=yBot+(hasM?13:0), yb=yLab+6;
   const H=yb+(compact?20:(narrow?62:38));
   let s=`<svg viewBox="0 0 ${W} ${H.toFixed(0)}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lot plan"><defs><pattern id="hatch${compact?"c":""}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" class="ln" style="opacity:.25"/><line x1="0" y1="0" x2="0" y2="7" class="hl"/></pattern></defs>`;
-  if(!compact) s+=`<text x="${pad}" y="${top-7}" class="ltm">Datum: ${esc((j.datum||"").length>(narrow?40:70)?j.datum.slice(0,narrow?39:69)+"…":j.datum)}</text>`;
+  if(!compact&&!callouts.length) s+=`<text x="${pad}" y="${top-7}" class="ltm">Offsets from: ${esc((j.datum||"").length>(narrow?40:70)?j.datum.slice(0,narrow?39:69)+"…":j.datum)}</text>`;
   s+=`<line x1="${x0}" y1="${yd(0)}" x2="${x0+dw}" y2="${yd(0)}" class="dtm"/>`;
   g.lanes.forEach(L=>{
     const poly=(a,b,t,bt)=>{ const ms=[a].concat(L.wpts.filter(m=>m>a&&m<b),[b]); return ms.map(m=>x(m).toFixed(1)+","+yd(L.dOff+t(m)).toFixed(1)).concat(ms.slice().reverse().map(m=>x(m).toFixed(1)+","+yd(L.dOff+bt(m)).toFixed(1))).join(" "); };
@@ -517,7 +537,11 @@ function schematicSVG(j,g,d,compact,Wpx){
       s+=`<line x1="${X}" y1="${yd(L.dOff)}" x2="${X}" y2="${yM}" class="mwl"/><line x1="${X-7}" y1="${yd(L.dOff)}" x2="${X+7}" y2="${yd(L.dOff)}" class="mwl"/><line x1="${X-7}" y1="${yM}" x2="${X+7}" y2="${yM}" class="mwl"/>`;
       s+=`<text x="${X}" y="${yLab}" text-anchor="middle" class="mwt">${f2(mw)}</text>`; }
     const r=compact?7:9, cy=Math.min(yd(L.dOff+Wsite)-Math.min(r,2),Math.max(yd(L.dOff)+Math.min(r,2),yd(e.offD)));
+    if(isMdd(j,d,st.no)) s+=`<circle cx="${X}" cy="${cy}" r="${r+4}" class="mddr"/>`;
     s+=`<circle cx="${X}" cy="${cy}" r="${r}" class="${cls}"/><text x="${X}" y="${cy}" class="stt${f.status==="done"?" dn":""}">${st.no}</text>`; });
+  callouts.forEach(c=>{ const st=c.st, f=fld(st.no), L=g.lanes.find(l=>l.id===st.lane)||g.lanes[0], ly=22+c.t*(LH+6), mdd=isMdd(j,d,st.no);
+    s+=`<line x1="${c.cx}" y1="${ly+LH}" x2="${c.X}" y2="${yd(L.dOff)}" class="cll"/><line x1="${c.X}" y1="${yd(L.dOff)}" x2="${c.X}" y2="${yd(eff(st,f,j).offD)}" class="cll"/>`;
+    s+=`<rect x="${c.cx-LW/2}" y="${ly}" width="${LW}" height="${LH}" rx="3" class="clb${mdd?" m":""}"/><text x="${c.cx}" y="${ly+9}" class="clt1">Site ${st.no}${mdd?" · MDD":""}</text><text x="${c.cx}" y="${ly+19}" class="clt2">${j.delin==="slk"?"":"Ch "}${fmtPos(siteCh(st,j))} · ${f1o(setOff(st,f,j).d)} m</text>`; });
   const step=niceStep(rng*8/Math.max(3,Math.floor(dw/70)));
   s+=`<line x1="${x(lo)}" y1="${yb}" x2="${x(hi)}" y2="${yb}" class="tk"/>`;
   for(let t=Math.ceil(lo/step)*step;t<=hi+1e-6;t+=step) s+=`<line x1="${x(t)}" y1="${yb}" x2="${x(t)}" y2="${yb+5}" class="tk"/><text x="${x(t)}" y="${yb+16}" class="tt" text-anchor="${x(t)<x0+18?"start":x(t)>x0+dw-18?"end":"middle"}">${j.delin==="slk"?(t/1000).toFixed(3):Math.round(t)}</text>`;
@@ -584,7 +608,6 @@ function renderSaved(){ const el=$("#savedTag"); if(!el) return;
   el.className="saved"+(saveOk?"":" bad"); el.textContent=saveOk?(lastSaved?"Saved on this phone "+lastSaved.toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}):"Saved on this phone"):"Not saved – export this lot"; }
 function renderHeader(){
   $("#jobName").innerHTML=esc([S.job.lotNo||"No lot no.",S.job.project||S.job.client].filter(Boolean).join(" · "))+` · <span id="savedTag"></span>`; renderSaved();
-  $("#lotCount").textContent=Object.keys(jobs).length;
   const idx=STEPS.findIndex(s=>s[0]===step);
   $("#steps").innerHTML=STEPS.map(([k,t],i)=>`<button type="button" data-step="${k}" ${k===step?'aria-current="step"':""} class="${i<idx?"done":""}"><i>${i+1}</i>${t}</button>`).join("");
   $("#btnBack").disabled=idx===0; $("#btnNext").textContent=idx===STEPS.length-1?"Start next lot":"Next: "+STEPS[idx+1][1];
@@ -594,6 +617,7 @@ function go(k){ step=k; armed=false; render(); window.scrollTo({top:0}); }
 /* ---------- steps ---------- */
 function vJob(){
   return `<section class="card guidecard"><div class="row"><div style="flex:1;min-width:200px"><h2>Field guide</h2><p class="hint">How to use the app, step by step. It's always here, and under <b>Help</b> at the top of every screen.</p></div><a class="btn primary" href="guide.html" target="_blank" rel="noopener" data-act="guide">Open the guide</a></div></section>
+  <section class="card" id="lotsCard">${lotsHTML()}</section>
   <section class="card"><h2>Job details</h2>
   <div class="grid two">${inp("job.client","Client")}${inp("job.project","Project")}${inp("job.location","Project location")}${inp("job.lotNo","Lot number")}
   ${inp("job.ticket","Ticket no.")}${inp("job.clientRef","Client reference")}${inp("job.date","Date",{type:"date"})}${inp("job.tech","Technician")}
@@ -601,11 +625,12 @@ function vJob(){
   <section class="card"><h2>Method</h2><p class="hint">Use the standard named in the contract specification.</p>
   <div class="methods">${Object.entries(METHODS).map(([k,m])=>`<label class="method"><input type="radio" name="method" data-k="method" value="${k}" ${S.method===k?"checked":""}><b>${m.title}</b><span>${m.sub}</span></label>`).join("")}</div>
   <p class="hint" id="methodNote">${METHODS[S.method].note}</p>
-</section>`;
+</section>
+`;
 }
 function laneCard(ln,i){
   return `<div class="lane"><header><b>${i+1}.</b><input data-k="lanes.${i}.name" value="${esc(ln.name)}" aria-label="Lane name" placeholder="Paver run ${i+1}"><button class="btn small ghost" data-act="delLane" data-i="${i}" type="button" ${S.lanes.length<2?"disabled":""}>Remove</button></header>
-  <div class="grid">${inp(`lanes.${i}.start`,"Start "+posLabel(),{num:1})}${inp(`lanes.${i}.end`,"End "+posLabel(),{num:1})}${(ln.widths&&ln.widths.length)?"":inp(`lanes.${i}.width`,"Width (m)",{num:1})}${inp(`lanes.${i}.dOff`,"Near edge from datum (m)",{num:1})}</div>
+  <div class="grid">${inp(`lanes.${i}.start`,"Start "+posLabel(),{num:1})}${inp(`lanes.${i}.end`,"End "+posLabel(),{num:1})}${(ln.widths&&ln.widths.length)?"":inp(`lanes.${i}.width`,"Width (m)",{num:1})}${inp(`lanes.${i}.dOff`,"Near edge offset (m)",{num:1})}</div>
   ${(ln.widths&&ln.widths.length)?`<div class="wpts"><b class="wlab">Width along the run</b>${ln.widths.map((p,k)=>`<div class="wrow">${inp(`lanes.${i}.widths.${k}.ch`,"At "+posLabel(),{num:1})}${inp(`lanes.${i}.widths.${k}.w`,"Width (m)",{num:1})}<button class="btn small ghost" data-act="delW" data-i="${i}" data-k="${k}" type="button" aria-label="Remove width point" ${ln.widths.length<3?"disabled":""}>✕</button></div>`).join("")}
    <p class="hint">The width changes in a straight line between these points.</p><div class="row"><button class="btn small" data-act="addW" data-i="${i}" type="button">Add width point</button><button class="btn small ghost" data-act="constW" data-i="${i}" type="button">Same width all the way</button></div></div>`
    :`<div class="row"><button class="btn small ghost" data-act="varW" data-i="${i}" type="button">Width changes along the run</button></div>`}</div>`;
@@ -622,9 +647,9 @@ function vLot(){
    ${S.qty.kind==="Time"?inp("qty.startClock","Production start (clock)",{type:"time"}):""}</div><div id="lotSummary"></div></section>`;
   return `<div class="lotgrid"><div class="lotform"><section class="card"><h2>Lot layout</h2>
   <p class="hint">Enter each lane or paver run in the order it was laid. On curves, measure along the chainage or SLK of the alignment and take offsets square to it (WA 0.1 allows the grid to follow curves).</p>
-  <div class="grid">${inp("delin","Measure along",{select:[["ch","Chainage (m)"],["slk","SLK (km)"]]})}${inp("n","Number of sites (N)",{num:1})}
+  <div class="grid">${inp("delin","Measure along",{select:[["ch","Chainage (m)"],["slk","SLK (km)"]]})}${inp("n","Number of sites (N)",{num:1})}${isNuke(S)?inp("mdd.k","MDD samples (one per group)",{num:1}):""}
   ${inp("exclJoint","Keep clear of longitudinal joints & edges (m)",{num:1})}${inp("exclEnd","Keep clear of transverse joints & ends (m)",{num:1})}</div>
-  ${inp("datum","Offset datum",{area:1})}
+  ${inp("datum","Offsets measured from",{area:1})}
   <div style="display:grid;gap:10px">${S.lanes.map(laneCard).join("")}</div>
   <div class="row"><button class="btn" data-act="addLane" type="button">Add lane / paver run</button></div></section>
   <section class="card"><h2>Excluded zones</h2><p class="hint">Areas inside the lot that cannot be tested: bridge decks, intersections, pits, hand-work. The transverse clearance is applied around each zone too.</p>
@@ -668,17 +693,24 @@ function vDraw(){
 }
 function clock(start,val,unit){ const [h,mn]=start.split(":").map(Number); let mins=val; if(/^h/i.test(unit)) mins=val*60; const t=h*60+mn+Math.round(mins); return String(Math.floor(t/60)%24).padStart(2,"0")+":"+String(t%60).padStart(2,"0"); }
 function sitesTableApp(d){
-  const sub=s=>d.subset&&d.subset.includes(s.no)?' <span class="pill acc">'+esc(S.subset.label)+'</span>':"";
+  const sub=s=>isMdd(S,d,s.no)?' <span class="pill acc mddpill">MDD</span>':"";
   if(d.basis==="qty") return `<div class="tbl"><table><thead><tr><th>Sample</th><th>Random r</th><th>Take at (${esc(S.qty.unit)})</th>${S.qty.kind==="Time"&&S.qty.startClock?"<th>Clock</th>":""}</tr></thead><tbody>
     ${d.sites.map(s=>`<tr><td>${s.no}${sub(s)}</td><td class="n">${s.r.toFixed(4)}</td><td class="n">${f2(s.val)}</td>${S.qty.kind==="Time"&&S.qty.startClock?`<td class="n">${clock(S.qty.startClock,s.val,S.qty.unit)}</td>`:""}</tr>`).join("")}</tbody></table></div>`;
   const one=S.lanes.length===1;
-  return `<div class="tbl fit"><table><colgroup><col style="width:15%"><col style="width:19%"><col style="width:24%"><col style="width:21%"><col style="width:21%"></colgroup><thead><tr><th>Site</th><th>${S.delin==="slk"?"SLK (km)":"Chain&shy;age (m)"}</th><th>Width (m)</th><th>From datum (m)</th><th>From edge (m)</th></tr></thead><tbody>
+  return `<div class="tbl fit"><table><colgroup><col style="width:15%"><col style="width:19%"><col style="width:24%"><col style="width:21%"><col style="width:21%"></colgroup><thead><tr><th>Site</th><th>${S.delin==="slk"?"SLK (km)":"Chain&shy;age (m)"}</th><th>Width (m)</th><th>Offset (m)</th><th>From run edge (m)</th></tr></thead><tbody>
   ${d.sites.map(s=>{ const f=S.field[s.no]||{}, e=eff(s,f), mw=isFinite(num(f.measW));
     return `<tr><td><b>${s.no}</b>${sub(s)}${one?"":`<small class="ln-name">${esc(s.laneName)}</small>`}</td><td class="n"><b>${fmtPos(siteCh(s))}</b></td>
     <td class="wc"><input class="mono wcell${mw?" meas":""}" id="w_${s.no}" data-k="field.${s.no}.measW" data-lot="${f2(s.W)}" value="${mw?esc(f.measW):f2(s.W)}" inputmode="decimal" aria-label="Width at site ${s.no}, tap to enter the measured width" title="Lot width ${f2(s.W)} m. Type the measured width to recalculate the offset."></td>
     <td class="n"><b id="od_${s.no}">${f1o(setOff(s,f).d)}</b></td><td class="n" id="ol_${s.no}">${f1o(setOff(s,f).e)}</td></tr>`; }).join("")}</tbody></table></div>
-  <p class="hint">Width shows the lot width at each site. If you measure a different width on site, tap it and type the measured width; that site's offset is recalculated from the same random number (AS 1289.1.4.1 cl 3.2(d)(iii)). Clear it to go back to the lot width. Measured widths are <span class="meas-key">highlighted</span>. The random numbers for each site are on the report.</p>`;
+  <p class="hint">Width shows the lot width at each site. If you measure a different width on site, tap it and type the measured width; that site's offset is recalculated from the same random number (AS 1289.1.4.1 cl 3.2(d)(iii)). Clear it to go back to the lot width. Measured widths are <span class="meas-key">highlighted</span>. The random numbers for each site are on the report.</p>${mddAppHTML(d)}`;
 }
+function mddAppHTML(d){ if(!isNuke(S)) return ""; const k=mddK(S);
+  if(!k) return `<div class="mddbox"><b>MDD samples</b><p class="hint">Enter the number of MDD samples in the lot details to pick them.</p></div>`;
+  if(k>d.N) return `<div class="mddbox"><div class="msg warn">More MDD samples (${k}) than sites (${d.N}). Lower the number of MDD samples.</div></div>`;
+  const m=mddOf(S,d); if(!m) return `<div class="mddbox"><b>MDD samples</b><p class="hint">Picking…</p></div>`;
+  return `<div class="mddbox"><div class="row"><b style="flex:1">MDD samples</b><button class="btn small" data-act="repickMdd" type="button">Re-pick MDD</button></div>
+  <div class="tbl fit"><table><thead><tr><th>Group</th><th>Sites</th><th>Random r</th><th>MDD site</th></tr></thead><tbody>${m.groups.map(x=>`<tr><td>${x.g}</td><td class="n">${x.from}–${x.to}</td><td class="n">${x.r.toFixed(4)}</td><td class="n"><b>${x.pick}</b></td></tr>`).join("")}</tbody></table></div>
+  <p class="hint">How it works: the ${d.N} sites are split into ${k} groups of neighbouring sites. For each group, position = whole part of (r × number of sites in the group), where 0 is the first site. MDD site = first site + position, so every site in a group has the same chance. MDD sites are ringed on the drawing, and the full working is on the report.</p></div>`; }
 
 function staleBanner(){ return isStale()?`<section class="card"><div class="msg warn"><b>${STALE_HEAD}</b><span>${STALE_MSG}</span></div><div class="row"><button class="btn primary" data-act="toDraw" type="button">Go to Lot &amp; sites</button></div></section>`:""; }
 function vMap(){
@@ -696,11 +728,11 @@ function vMap(){
   <div class="mapscroll" id="mapscroll"><div class="mapinner ${armed?"armed":""}" id="mapinner" style="--z:${zoom}"><img src="${S.photo}" alt="Site plan" draggable="false"><div id="ovLayer">${overlaySVG(S)}</div><div id="calLayer">${calMarksSVG(S)}</div></div></div>
   <div class="ptlist">${S.cal.pts.map((p,i)=>`<div class="pt"><b>P${i+1}</b><input data-k="cal.pts.${i}.ch" value="${esc(p.ch)}" inputmode="decimal" class="mono" placeholder="${posLabel()} at this point" aria-label="${posLabel()} at point ${i+1}" id="pt_${p.id}"><button class="btn small ghost" data-act="delPt" data-i="${i}" type="button">Remove</button></div>`).join("")}</div>`;
   if(f) h+=`<h3>Line it up</h3><div class="grid tight">
-    ${slider("cal.shift","Datum from tapped line",-30,30,0.1,FMT["cal.shift"])}
+    ${slider("cal.shift","Offset line from tapped line",-30,30,0.1,FMT["cal.shift"])}
     ${slider("cal.stretch","Width scale",0.5,6,0.1,FMT["cal.stretch"])}
     ${slider("cal.opacity","Overlay strength",0.3,1,0.05,FMT["cal.opacity"])}</div>
     <div class="row"><span class="hint" style="font-weight:600">Offsets go</span><div class="seg"><label><input type="radio" name="side" data-k="cal.side" value="1" ${S.cal.side!=="-1"?"checked":""}>Right of travel</label><label><input type="radio" name="side" data-k="cal.side" value="-1" ${S.cal.side==="-1"?"checked":""}>Left of travel</label></div></div>
-    <p class="hint">Drag P1, P2… on the drawing to fine-tune them; the lot follows. To use a different drawing, drop it onto this card. Travel is the direction of increasing chainage. Set the datum distance if the line you tapped is not the datum (${esc(S.datum)}). Width scale is for drawings with exaggerated lane widths; leave it at × 1.0 for aerials and scaled plans.</p>`;
+    <p class="hint">Drag P1, P2… on the drawing to fine-tune them; the lot follows. To use a different drawing, drop it onto this card. Travel is the direction of increasing chainage. Set this distance if the line you tapped is not the line offsets are measured from (${esc(S.datum)}). Width scale is for drawings with exaggerated lane widths; leave it at × 1.0 for aerials and scaled plans.</p>`;
   return h+"</section>";
 }
 function refreshOverlay(){ const o=$("#ovLayer"), c=$("#calLayer"); if(o) o.innerHTML=overlaySVG(S); if(c) c.innerHTML=calMarksSVG(S); }
@@ -715,15 +747,15 @@ function vField(){
     return `<div class="site ${f.status==="done"?"done":""}"><div class="hd"><span class="dot">${s.no}</span><b style="flex:1;font:500 1.3rem var(--f-mono)">${f2(s.val)} ${esc(S.qty.unit)}${S.qty.kind==="Time"&&S.qty.startClock?" · "+clock(S.qty.startClock,s.val,S.qty.unit):""}</b></div>
     <div class="row"><button class="btn small ${f.status==="done"?"dark":""}" data-act="st" data-no="${s.no}" data-v="done" type="button">${f.status==="done"?"Taken ✓":"Mark taken"}</button><button class="btn small ${f.status==="skip"?"dark":""}" data-act="st" data-no="${s.no}" data-v="skip" type="button">Not taken</button></div></div>`}).join("")}</div></section>${finish}`;
   return `<section class="card"><div class="row"><h2 style="flex:1">On site</h2><span class="pill ${all?"ok":"mut"}">${pr.done} / ${pr.n} done</span></div>
-  <p class="hint">Set out each site by tape or wheel to within 0.5 m (WA 0.1 cl 4.2.1(h)). Offsets are from the datum: ${esc(S.datum)}. If a site lands on a joint, pit or obstruction, move it to the nearest testable spot and record why (WA 0.1 note 4.1.1(f)).</p></section>
+  <p class="hint">Set out each site by tape or wheel to within 0.5 m (WA 0.1 cl 4.2.1(h)). Offsets are measured from: ${esc(S.datum)}. If a site lands on a joint, pit or obstruction, move it to the nearest testable spot and record why (WA 0.1 note 4.1.1(f)).</p></section>
   <div class="sites">${d.sites.map(s=>siteCard(s,d)).join("")}</div>${finish}`;
 }
 function siteCard(s,d){
   const f=S.field[s.no]||{}, e=eff(s,f), cls=f.status==="done"?"done":f.status==="moved"?"moved":"";
   return `<div class="site ${cls}"><div class="hd"><span class="dot">${s.no}</span><div style="flex:1;min-width:0"><b>${esc(s.laneName)}</b>${d.subset&&d.subset.includes(s.no)?' <span class="pill acc">'+esc(S.subset.label)+'</span>':""}<div class="hint">${s.stratum?"Sub-lot "+s.stratum+" · ":""}${f2(e.offL)} m from lane edge</div></div></div>
-  <div class="loc"><div><span>${posLabel()}</span><b>${fmtPos(siteCh(s))}</b></div><div><span>Offset from datum</span><b>${f2(isFinite(num(f.measW))?e.offD:s.offD)} m</b></div></div>
+  <div class="loc"><div><span>${posLabel()}</span><b>${fmtPos(siteCh(s))}</b></div><div><span>Offset</span><b>${f2(isFinite(num(f.measW))?e.offD:s.offD)} m</b></div></div>
   <div class="row"><button class="btn small ${f.status==="done"?"dark":""}" data-act="st" data-no="${s.no}" data-v="done" type="button">${f.status==="done"?"Tested ✓":"Mark tested"}</button><button class="btn small ${f.status==="moved"?"dark":""}" data-act="st" data-no="${s.no}" data-v="moved" type="button">Relocated</button><button class="btn small ${f.status==="skip"?"dark":""}" data-act="st" data-no="${s.no}" data-v="skip" type="button">Not tested</button></div>
-  ${f.status==="moved"?`<div class="grid">${inp(`field.${s.no}.mCh`,"Actual "+posLabel(),{num:1})}${inp(`field.${s.no}.mOff`,"Actual offset from datum (m)",{num:1})}</div>${inp(`field.${s.no}.reason`,"Reason",{select:["","On longitudinal joint","On transverse joint","Service pit / structure","Lot boundary (WA 0.1 note 4.1.1(f))","Obstruction / traffic","Other"]})}`:""}
+  ${f.status==="moved"?`<div class="grid">${inp(`field.${s.no}.mCh`,"Actual "+posLabel(),{num:1})}${inp(`field.${s.no}.mOff`,"Actual offset (m)",{num:1})}</div>${inp(`field.${s.no}.reason`,"Reason",{select:["","On longitudinal joint","On transverse joint","Service pit / structure","Lot boundary (WA 0.1 note 4.1.1(f))","Obstruction / traffic","Other"]})}`:""}
   ${f.status==="skip"?inp(`field.${s.no}.reason`,"Reason not tested"):""}
   <details ${isFinite(num(f.measW))||f.note?"open":""}><summary>Measured width / notes</summary>${inp(`field.${s.no}.measW`,"Lane width measured here (m)",{num:1})}<p class="hint">AS 1289.1.4.1 cl 3.2(d)(iii): offset is recalculated as clearance + r_w × measured testable width.</p>${inp(`field.${s.no}.note`,"Note")}</details></div>`;
 }
@@ -763,11 +795,19 @@ const REPORT_CSS=`@page{size:A4 portrait;margin:0}
 .rp table.kv td{text-align:left;border:0;border-bottom:1px solid #E2EAE8;background:none!important;font-weight:400}.rp table.kv td.n{text-align:right;font-weight:600}
 .rp table.aud{width:100%;font-size:8.5px;table-layout:fixed}
 .rp table.aud th{font-size:7px;line-height:1.15;white-space:normal;padding:.6mm .5mm;vertical-align:bottom}
-.rp .audwrap{flex:1 0 auto;display:flex;flex-direction:column}.rp .audwrap table.aud{flex:1 0 auto}
+.rp .audwrap{flex:1 0 auto;display:flex;flex-direction:column}.rp .audwrap.fix,.rp .audwrap.fix table.aud{flex:0 0 auto}.rp .audwrap table.aud{flex:1 0 auto}
 .rp table.aud td,.rp table.aud th,.rp table.st td,.rp table.st th{text-align:center!important}
 .rp table.aud td{padding:.5mm .6mm;white-space:nowrap;overflow:hidden;text-overflow:clip}
 .rp table.aud tr.fx td{background:#EDF2F1!important;color:#33474B;font:italic 6.5px/1.15 Barlow,sans-serif;white-space:normal;text-align:center;font-weight:400;padding:.4mm .4mm}
 .rp table.aud td.hl{background:#DDF4EC!important;font-weight:700}
+.rp.dense{gap:1.4mm}.rp.dense table.aud td{padding:.25mm .5mm}.rp.dense table.aud tr.fx td{padding:.2mm .3mm}.rp.dense .mddm{font-size:8.3px;margin-top:1mm}.rp.dense .mddm li{margin:0}.rp.dense .notes{height:12mm}.rp.dense .box p{margin-bottom:.5mm}
+.rp.dense2{gap:1mm;font-size:9.5px}.rp.dense2 table.aud{font-size:7.8px}.rp.dense2 table.aud td{padding:.1mm .4mm}.rp.dense2 .mddm{font-size:7.8px}.rp.dense2 .rh img{max-height:12mm}.rp.dense2 .notes{height:10mm}
+.rp .mddm{margin-top:1.5mm;font-size:9px}.rp .mddm p{margin:0 0 .8mm}.rp .mddm ol{margin:0 0 1mm;padding-left:5mm}.rp .mddm li{margin:0 0 .4mm}
+.rp .mddtag{display:inline-block;margin-left:1mm;padding:0 1mm;border-radius:2px;background:#0C272E;color:#fff;font:700 6.5px Barlow,sans-serif;vertical-align:1px}
+.rp .row5{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3mm;align-items:start}
+.rp table.mt{width:100%;font-size:8.5px}.rp table.mt th{font-size:7px;line-height:1.15;padding:.6mm .5mm}.rp table.mt td{text-align:center!important;padding:.5mm .5mm}.rp table.mt td.hl{background:#DDF4EC!important;font-weight:700}
+.rp table.mt tr.fx td{background:#EDF2F1!important;color:#33474B;font:italic 6.5px/1.15 Barlow,sans-serif}
+.rp .sch .mddr{fill:none;stroke:#fff;stroke-width:2.5;stroke-dasharray:3 2}
 .rp .planrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3mm;align-items:start}.rp .photo .plan img{max-height:34mm;max-width:34mm}.rp .photo h2{margin-bottom:.8mm}.rp .photo .fn{max-width:40mm}
 
 .rp table{border-collapse:collapse;font-size:10px}
@@ -792,6 +832,8 @@ const REPORT_CSS=`@page{size:A4 portrait;margin:0}
 .rp .keyrow{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2mm 4mm;margin-top:1.5mm;padding:1.5mm 2.5mm;border:1px solid #C9D6D4;border-radius:3px;font-size:9px;color:#33474B}.rp .keyrow i{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:-1px;margin-right:4px}
 .rp .sig{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8mm;font-size:9.5px}
 .rp .sig div{border-top:1px solid #0C272E;padding-top:1mm;color:#526B6E}
+.rp .sch.big{padding:3mm}.rp .sch .cll{stroke:#0C272E;stroke-width:.8;stroke-dasharray:2 2}.rp .sch .clb{fill:#fff;stroke:#0C272E;stroke-width:.8}.rp .sch .clb.m{fill:#DDF4EC;stroke:#16B28B;stroke-width:1.4}.rp .sch .clt1{font:700 8.5px Barlow,sans-serif;fill:#0C272E;text-anchor:middle}.rp .sch .clt2{font:8px "IBM Plex Mono",monospace;fill:#0C272E;text-anchor:middle}
+.rp table.so{width:100%;font-size:9px}.rp table.so td{padding:.6mm 1mm}.rp .sogrid{display:grid;gap:3mm;align-items:start}.rp .p2 .keyrow{margin-top:2mm}.rp .photo2 .plan{display:inline-block}.rp .photo2 .plan img{max-height:150mm;max-width:100%}.rp .grow{flex:1}
 .rp .foot{display:flex;justify-content:space-between;gap:4mm;font-size:8px;color:#7A8C8F;border-top:1px solid #E2EAE8;padding-top:1.5mm}
 .rp .sch .ln{fill:#3A4246}.rp .sch .jt{fill:#F2C230;opacity:.45}.rp .sch .hl{stroke:#97A6A8}.rp .sch .sl{stroke:#fff;stroke-opacity:.8;stroke-width:1.4;stroke-dasharray:4 4}
 .rp .sch .st{fill:#16B28B;stroke:#fff;stroke-width:1.5}.rp .sch .stt{fill:#fff;font:600 9px "IBM Plex Mono",monospace;text-anchor:middle;dominant-baseline:central}
@@ -804,58 +846,88 @@ function reportHTML(j){ syncWidths(j); return withJob(j,()=>{
   let h=`<section class="rp"><div class="rh"><img src="${LOGO}" alt="New World Laboratories"><div><h1>Random Sample Site Location</h1><p>${m.std} ${esc(m.clauseArea)} · ${m.strat?"stratified":"unstratified"} random</p></div><div class="lot"><span>Lot</span><b>${esc(J.lotNo||"–")}</b></div></div>
   ${isStale(j)?`<p class="void">NOT VALID: the number of sites or the method changed after the sites were drawn. Draw the sites again.</p>`:""}
   <div class="info">${iv("Client",J.client)}${iv("Project",J.project)}${iv("Location",J.location)}${iv("Date",J.date)}${iv("Material / layer",J.material)}${iv("Test",J.testType)}${iv("Technician",J.tech)}${iv("Ticket / client ref",[J.ticket,J.clientRef].filter(Boolean).join(" · "))}</div>`;
-  const lanes=(g.lanes||[]).map(L=>`${esc(L.name)} ${fmtPos(L.a)}→${fmtPos(L.b)}, ${L.varW?"width "+L.pts.map(p=>f2(p.w)+" m at "+fmtPos(p.m)).join(" → "):f2(L.w)+" m wide"}, near edge ${f2(L.dOff)} m from datum`).join("; ");
+  const lanes=(g.lanes||[]).map(L=>`${esc(L.name)} ${fmtPos(L.a)}→${fmtPos(L.b)}, ${L.varW?"width "+L.pts.map(p=>f2(p.w)+" m at "+fmtPos(p.m)).join(" → "):f2(L.w)+" m wide"}, near edge ${f2(L.dOff)} m offset`).join("; ");
   const ex=j.exclusions.length?j.exclusions.map(x=>`${esc(x.from)}–${esc(x.to)} ${x.lane==="all"?"all lanes":esc((j.lanes.find(l=>l.id===x.lane)||{}).name||"")} (${esc(x.reason||"excluded")})`).join("; "):"none";
   const wTxt=(g.lanes||[]).filter(L=>L.varW).map(L=>`${esc(L.name)} width ${L.pts.map(p=>f2(p.w)+" m at "+fmtPos(p.m)).join(" → ")}`).join("; ");
   h+=`<p class="line"><b>Offsets from:</b> ${esc(j.datum)}. <b>Excluded zones:</b> ${ex}.${wTxt?` <b>Width changes:</b> ${wTxt}.`:""}</p>`;
   const ovOn=!!(j.photo&&calFn(j));
-  const keyRow=`<div class="keyrow"><span><i style="background:#16B28B"></i>Site (numbered)</span><span><i style="background:#F2C230"></i>Joint / edge clearance (no sites)</span><span><i style="background:repeating-linear-gradient(45deg,#3A4246 0 2px,#97A6A8 2px 4px)"></i>Excluded zone</span><span><i style="background:#F2A60C"></i>Width measured on site (*)</span><span><i style="background:#fff;border:1.5px dashed #526B6E"></i>Sub-lot boundary</span></div>`;
+  const keyRow=`<div class="keyrow"><span><i style="background:#16B28B"></i>Site (numbered)</span><span><i style="background:#F2C230"></i>Joint / edge clearance (no sites)</span><span><i style="background:repeating-linear-gradient(45deg,#3A4246 0 2px,#97A6A8 2px 4px)"></i>Excluded zone</span><span><i style="background:#F2A60C"></i>Width measured on site (*)</span><span><i style="background:#fff;border:1.5px dashed #526B6E"></i>Sub-lot boundary</span>${isNuke(j)&&mddOf(j,curDraw(j))?'<span><i style="background:#16B28B;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #16B28B"></i>MDD sample (ringed)</span>':""}</div>`;
   const ovR=(j.photo&&d)?overlaySVG(j,{report:true}):"";
   const photoR=(j.photo&&d)?`<div class="photo"><h2>Supplied drawing</h2><div class="plan"><img src="${j.photo}" alt="Supplied site plan">${ovR}</div></div>`:"";
-  if(!g.errs.length) h+=`<div class="${photoR?"planrow":""}"><div><h2>Lot plan</h2><div class="sch">${schematicSVG(j,g,isStale(j)?null:d,true,photoR?560:700)}</div>${keyRow}</div>${photoR}</div>`;
+  const twoPg=!g.errs.length;
+  const p2=twoPg?`<section class="rp p2"><div class="rh"><img src="${LOGO}" alt="New World Laboratories"><div><h1>Lot plan</h1><p>${esc([J.client,J.project,J.location].filter(Boolean).join(" · ")||"–")} · ${esc(J.date||"")} · ${esc(J.testType||"")}</p></div><div class="lot"><span>Lot</span><b>${esc(J.lotNo||"–")}</b></div></div>
+    <p class="line"><b>Offsets from:</b> ${esc(j.datum)}. <b>Excluded zones:</b> ${ex}.</p>
+    <div><h2>Lot plan${d&&!isStale(j)?` · ${d.N} sites`:""}</h2><div class="sch big">${schematicSVG(j,g,isStale(j)?null:d,false,760,Math.max(300,g.lanes.length*110),true)}</div>${keyRow}</div>
+    <p class="line"><b>Runs:</b> ${lanes||"–"}. Callouts give each site's set-out chainage and offset.</p>
+    ${d&&!isStale(j)?(()=>{ const per=Math.ceil(d.sites.length/Math.min(3,Math.ceil(d.sites.length/12))), cols=[]; for(let i=0;i<d.sites.length;i+=per) cols.push(d.sites.slice(i,i+per));
+      return `<div><h2>Set-out list</h2><div class="sogrid" style="grid-template-columns:repeat(${cols.length},minmax(0,1fr))">${cols.map(c=>`<div class="box"><table class="st so"><thead><tr><th>Site</th>${g.lanes.length>1?"<th>Run</th>":""}<th>${j.delin==="slk"?"SLK":"Chainage"}</th><th>Offset (m)</th><th>From run edge (m)</th></tr></thead><tbody>${c.map(st=>{ const f=j.field[st.no]||{}, so=setOff(st,f,j); return `<tr><td><b>${st.no}</b>${isMdd(j,d,st.no)?'<span class="mddtag">MDD</span>':""}</td>${g.lanes.length>1?`<td>${esc(st.laneName)}</td>`:""}<td>${fmtPos(siteCh(st,j))}</td><td><b>${f1o(so.d)}</b></td><td>${f1o(so.e)}</td></tr>`; }).join("")}</tbody></table></div>`).join("")}</div></div>`; })():""}
+    ${j.photo?`<div class="photo2"><h2>Supplied drawing${ovR?" with the lot overlaid":""}</h2><div class="plan"><img src="${j.photo}" alt="Supplied site plan">${ovR}</div>${ovR?`<p class="fn">Overlay placed from ${j.cal.pts.filter(p=>isFinite(num(p.ch))).length} chainage points read off the drawing; indicative only. Set out from the chainages and offsets on page 1.</p>`:""}</div>`:""}
+    <div class="grow"></div>
+    <div class="foot"><span>Page 2 of 2 · Lot ${esc(J.lotNo||"–")}</span><span>Generated ${new Date().toLocaleString()} · New World Laboratories Random Site Locator v${APP_VERSION}</span></div></section>`:"";
   if(d&&!g.errs.length){
     const c=g.eJ, L=g.Ltot, N=d.N, Sx=L/N, f3=v=>isFinite(v)?v.toFixed(3):"–", posX=v=>j.delin==="slk"?(v/1000).toFixed(4):v.toFixed(3);
     // testable stretches along the lot, in the order the runs were laid
     const st=[]; let acc=0; g.lanes.forEach(Ln=>Ln.ivs.forEach(v=>{ const lo=Math.min(...v), hi=Math.max(...v), len=hi-lo;
       st.push({n:st.length+1, lane:Ln, from:Ln.dir>0?lo:hi, to:Ln.dir>0?hi:lo, len, cum:acc}); acc+=len; }));
     const stretchOf=s=>st.find(x=>x.lane.id===s.lane&&s.ch>=Math.min(x.from,x.to)-1e-6&&s.ch<=Math.max(x.from,x.to)+1e-6)||st[0];
-    const params=`<div class="params"><span><b>L</b> testable length ${f3(L)} m</span><span><b>N</b> ${N} sites</span>${m.strat?`<span><b>S</b> = L ÷ N = ${Sx.toFixed(4)} m</span>`:""}<span><b>c</b> joint / edge clearance ${f3(c)} m</span><span>end / transverse clearance ${f3(g.eE)} m</span><span>set-out: chainage to 1 m, offset to 0.1 m, never into a clearance</span></div>`;
-    const stretches=`<div class="box"><table class="st"><thead><tr><th>#</th><th>Run</th><th>From</th><th>To</th><th>Length (m)</th><th>Starts at (m along L)</th><th>Near edge from datum (m)</th></tr></thead><tbody>
+    const params=`<div class="params"><span><b>L</b> testable length ${f3(L)} m</span><span><b>N</b> ${N} sites</span>${m.strat?`<span><b>S</b> = L ÷ N = ${Sx.toFixed(4)} m</span>`:""}${mddOf(j,d)?`<span><b>k</b> ${mddOf(j,d).k} MDD samples</span>`:""}<span><b>c</b> joint / edge clearance ${f3(c)} m</span><span>end / transverse clearance ${f3(g.eE)} m</span><span>set-out: chainage to 1 m, offset to 0.1 m, never into a clearance</span></div>`;
+    const stretches=`<div class="box"><table class="st"><thead><tr><th>#</th><th>Run</th><th>From</th><th>To</th><th>Length (m)</th><th>Starts at (m along L)</th><th>Near edge offset (m)</th></tr></thead><tbody>
       ${st.map(x=>`<tr><td>${x.n}</td><td class="rn">${esc(x.lane.name)}</td><td class="n">${posX(x.from)}</td><td class="n">${posX(x.to)}</td><td class="n">${f3(x.len)}</td><td class="n">${f3(x.cum)}</td><td class="n">${f2(x.lane.dOff)}</td></tr>`).join("")}</tbody></table></div>`;
     const rows=d.sites.map(s=>{ const f=j.field[s.no]||{}, mw=num(f.measW), hasM=isFinite(mw), Ln=g.lanes.find(l=>l.id===s.lane)||g.lanes[0];
       const dist=m.strat?((s.stratum-1)+s.rl)*Sx:s.rl*L, x=stretchOf(s), into=Math.abs(s.ch-x.from), Wlot=Ln.W(s.ch), Wuse=hasM?mw:Wlot, Wn=Math.max(0,Wuse-2*c), edge=c+s.rw*Wn, dat=Ln.dOff+edge;
-      return `<tr><td><b>${s.no}</b></td>${one?"":`<td class="rn">${esc(s.laneName.length>12?s.laneName.slice(0,11)+"…":s.laneName)}</td>`}<td class="n">${m.strat?s.stratum:"–"}</td><td class="n">${s.rl.toFixed(4)}</td><td class="n">${f3(dist)}</td><td class="n">${x.n}</td><td class="n">${f3(into)}</td><td class="n">${posX(s.ch)}</td><td class="n hl">${fmtPos(siteCh(s,j))}</td><td class="n">${f2(Wlot)}</td><td class="n">${hasM?"<b>"+f2(mw)+"*</b>":""}</td><td class="n">${s.rw.toFixed(4)}</td><td class="n">${f3(Wn)}</td><td class="n">${f3(edge)}</td><td class="n hl">${f1o(setOff(s,f,j).d)}</td></tr>`; }).join("");
+      return `<tr><td><b>${s.no}</b>${isMdd(j,d,s.no)?'<span class="mddtag">MDD</span>':""}</td>${one?"":`<td class="rn">${esc(s.laneName.length>12?s.laneName.slice(0,11)+"…":s.laneName)}</td>`}<td class="n">${m.strat?s.stratum:"–"}</td><td class="n">${s.rl.toFixed(4)}</td><td class="n">${f3(dist)}</td><td class="n">${x.n}</td><td class="n">${f3(into)}</td><td class="n hl">${fmtPos(siteCh(s,j))}</td><td class="n">${f2(Wlot)}</td><td class="n">${hasM?"<b>"+f2(mw)+"*</b>":""}</td><td class="n">${s.rw.toFixed(4)}</td><td class="n">${f3(Wn)}</td><td class="n">${f3(edge)}</td><td class="n hl">${f1o(setOff(s,f,j).d)}</td></tr>`; }).join("");
     const pos=j.delin==="slk"?"SLK (km)":"Chainage (m)";
-    const table=`<div class="audwrap"><h2>Sites and workings</h2><table class="aud">${one?'<colgroup><col style="width:5%"><col style="width:6%"><col style="width:7.5%"><col style="width:8%"><col style="width:6%"><col style="width:7.5%"><col style="width:8.5%"><col style="width:7%"><col style="width:6.5%"><col style="width:6.5%"><col style="width:7.5%"><col style="width:6.5%"><col style="width:6.5%"><col style="width:7%"></colgroup>':'<colgroup><col style="width:4.5%"><col style="width:6.5%"><col style="width:5%"><col style="width:7%"><col style="width:7.5%"><col style="width:5.5%"><col style="width:7%"><col style="width:8%"><col style="width:6.5%"><col style="width:6%"><col style="width:6%"><col style="width:7%"><col style="width:6%"><col style="width:6%"><col style="width:6.5%"></colgroup>'}<thead>
-      <tr><th>Site</th>${one?"":"<th>Run</th>"}<th>Sub-lot</th><th>r₁</th><th>Along L (m)</th><th>Stretch</th><th>Into (m)</th><th>${j.delin==="slk"?"SLK":"Ch"} exact</th><th>${j.delin==="slk"?"SLK":"Ch"} set-out</th><th>Lot W (m)</th><th>Meas. W (m)</th><th>r_w</th><th>Wₙ (m)</th><th>Edge (m)</th><th>Datum (m) set-out</th></tr>
-      <tr class="fx"><td>i</td>${one?"":"<td></td>"}<td>${m.strat?"i":"–"}</td><td>random</td><td>${m.strat?"(i − 1 + r₁) × S":"r₁ × L"}</td><td>see stretches</td><td>distance − starts at</td><td>from ± into</td><td>nearest metre</td><td>at chainage</td><td>on site, if any</td><td>random</td><td>W − 2c</td><td>c + r_w × Wₙ</td><td>near edge + from edge, nearest 0.1 m</td></tr></thead><tbody>${rows}</tbody></table>
+    const table=`<div class="audwrap" style="max-height:${24+d.sites.length*7}mm"><h2>Sites and workings</h2><table class="aud">${one?'<colgroup><col style="width:5%"><col style="width:6%"><col style="width:7.5%"><col style="width:8%"><col style="width:6%"><col style="width:7.5%"><col style="width:8.5%"><col style="width:6.5%"><col style="width:6.5%"><col style="width:7.5%"><col style="width:6.5%"><col style="width:6.5%"><col style="width:7%"></colgroup>':'<colgroup><col style="width:4.5%"><col style="width:6.5%"><col style="width:5%"><col style="width:7%"><col style="width:7.5%"><col style="width:5.5%"><col style="width:7%"><col style="width:8%"><col style="width:6%"><col style="width:6%"><col style="width:7%"><col style="width:6%"><col style="width:6%"><col style="width:6.5%"></colgroup>'}<thead>
+      <tr><th>Site</th>${one?"":"<th>Run</th>"}<th>Sub-lot</th><th>r₁</th><th>Along L (m)</th><th>Stretch</th><th>Into (m)</th><th>${j.delin==="slk"?"SLK":"Ch"} set-out</th><th>Lot W (m)</th><th>Meas. W (m)</th><th>r_w</th><th>Wₙ (m)</th><th>From run edge (m)</th><th>Offset (m) set-out</th></tr>
+      <tr class="fx"><td>i</td>${one?"":"<td></td>"}<td>${m.strat?"i":"–"}</td><td>random</td><td>${m.strat?"(i − 1 + r₁) × S":"r₁ × L"}</td><td>see stretches</td><td>distance − starts at</td><td>from ± into, to nearest metre</td><td>at chainage</td><td>on site, if any</td><td>random</td><td>W − 2c</td><td>c + r_w × Wₙ</td><td>near edge offset + from run edge, nearest 0.1 m</td></tr></thead><tbody>${rows}</tbody></table>
       <p class="fn">Wₙ uses the measured width where one is given (*), otherwise the lot width at that chainage. Bold columns are what is set out on site.</p></div>`;
     const ov=j.photo?overlaySVG(j,{report:true}):"", prev=j.draws.slice(0,-1);
     const photo=j.photo?`<div class="photo"><h2>Supplied drawing${ov?" with lot":""}</h2><div class="plan"><img src="${j.photo}" alt="Supplied site plan">${ov}</div>${ov?`<p class="fn">Overlay placed from ${j.cal.pts.filter(p=>isFinite(num(p.ch))).length} chainage points read off the drawing; indicative only.</p>`:""}</div>`:"";
     const info=`<div class="box"><p><b>Method.</b> ${m.strat?`The testable length L is split into ${N} equal sub-lots of length S; site i is (i − 1 + r₁) × S along L`:`Each site is r₁ × L along the testable length`}. L is measured along the testable stretches in the order listed; the distance is converted to a chainage within its stretch. Offset from the run's near edge = c + r_w × Wₙ, with Wₙ = W − 2c at the site.</p>
       <p><b>Random numbers.</b> Electronic generator (cryptographic, unseeded), 4 d.p. (WA 0.1 cl 4.3.2, AS 1289 cl 3.1(b)). Set out to within 0.5 m.${j.photo&&calFn(j)?" The overlay on the supplied drawing is placed from "+j.cal.pts.filter(p=>isFinite(num(p.ch))).length+" chainage points read off it and is indicative only.":""}</p>
       <p><b>Draw record.</b> Draw ${j.draws.length}, ${new Date(d.at).toLocaleString()}${prev.length?"; earlier draws superseded: "+prev.map((x,i)=>"draw "+(i+1)+" ("+esc(j.draws[i+1].reason||"no reason")+")").join(", "):""}.${d.log.length?" "+d.log.map(esc).join(" "):""}</p></div>`;
-    h+=`<div><h2>Parameters and testable stretches</h2>${params}${stretches}</div>${table}${info}`;
+    const mm=mddOf(j,d);
+    const mddRep=mm?(()=>{ const K=mm.k, q=v=>(Number.isInteger(v)?v.toFixed(0):v.toFixed(4));
+      const rows=mm.groups.map(x=>{ const a=(x.g-1)*N/K, b=x.g*N/K, rn=x.r*x.size, ps=d.sites.find(t=>t.no===x.pick), f=j.field[x.pick]||{};
+        return `<tr><td><b>${x.g}</b></td><td class="n">${q(a)}</td><td class="n">${x.from}</td><td class="n">${q(b)}</td><td class="n">${x.to}</td><td class="n">${x.size}</td><td class="n">${x.r.toFixed(4)}</td><td class="n">${rn.toFixed(4)}</td><td class="n">${Math.floor(rn)}</td><td class="n hl">${x.pick}</td><td class="n">${ps?fmtPos(siteCh(ps,j)):"–"}</td><td class="n">${ps?f1o(setOff(ps,f,j).d):"–"}</td></tr>`; }).join("");
+      return `<div class="audwrap fix"><h2>MDD sample selection (stratified random, one per group)</h2><table class="aud"><colgroup><col style="width:6%"><col style="width:9%"><col style="width:8%"><col style="width:9%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:10%"><col style="width:10%"></colgroup><thead>
+      <tr><th>Group g</th><th>(g − 1) × N ÷ k</th><th>① First site</th><th>g × N ÷ k</th><th>① Last site</th><th>② Sites in group n</th><th>③ Random r</th><th>④ r × n</th><th>④ Position ⌊r × n⌋</th><th>⑤ MDD site</th><th>${j.delin==="slk"?"SLK":"Ch"} set-out</th><th>Offset (m) set-out</th></tr>
+      <tr class="fx"><td>1 to k</td><td>N = ${N}, k = ${K}</td><td>whole part of previous column, + 1</td><td></td><td>whole part of previous column</td><td>last − first + 1</td><td>0 ≤ r &lt; 1</td><td></td><td>whole part (0 = first site)</td><td>first site + position</td><td>from sites table</td><td>from sites table</td></tr></thead><tbody>${rows}</tbody></table>
+      <div class="box mddm"><p><b>MDD sample selection method (stratified random).</b> N = ${N} test sites, k = ${K} MDD samples. ⌊x⌋ means the whole part of x (round down).</p>
+      <ol><li><b>Group the sites.</b> The test sites, numbered as in the sites table, are split into k groups of neighbouring sites of equal size (the last groups take any extra). Group g runs from site ⌊(g − 1) × N ÷ k⌋ + 1 to site ⌊g × N ÷ k⌋.</li>
+      <li><b>Count the sites in the group:</b> n = last site − first site + 1.</li>
+      <li><b>Draw a random number</b> r for each group from the same electronic generator as the sites (0 ≤ r &lt; 1, 4 d.p.).</li>
+      <li><b>Find the position in the group:</b> position = ⌊r × n⌋, which gives 0 for the first site, 1 for the second, and so on. Each site in the group has the same 1 in n chance.</li>
+      <li><b>MDD site</b> = first site + position. Its chainage and offset are the set-out values in the sites table.</li></ol>
+      ${(()=>{ const x=mm.groups[0], rn=x.r*x.size; return `<p><b>Check, group 1:</b> first site ⌊0 × ${N} ÷ ${K}⌋ + 1 = ${x.from}; last site ⌊1 × ${N} ÷ ${K}⌋ = ${x.to}; n = ${x.to} − ${x.from} + 1 = ${x.size}; r = ${x.r.toFixed(4)}; r × n = ${x.r.toFixed(4)} × ${x.size} = ${rn.toFixed(4)}; position = ${Math.floor(rn)}; MDD site = ${x.from} + ${Math.floor(rn)} = <b>${x.pick}</b>.</p>`; })()}
+      <p class="fn">Picked ${new Date(mm.at).toLocaleString()}${d.mddPrev&&d.mddPrev.length?"; earlier MDD picks superseded: "+d.mddPrev.map(x=>"sites "+x.picks.join(", ")+" ("+esc(x.reason||"no reason")+")").join("; "):""}.</p></div></div>`; })():"";
+    h+=`<div><h2>Parameters and testable stretches</h2>${params}${stretches}</div>${table}${mddRep}${info}`;
   } else h+=`<p class="fn">No sites drawn.</p>`;
-  h+=`<div class="notes"><span>Notes</span>${esc(J.notes||"")}</div>
+  h+=`<div class="grow"></div><div class="notes"><span>Notes</span>${esc(J.notes||"")}</div>
   <div class="sig"><div>Technician: ${esc(J.tech)}</div><div>Checked by</div><div>Date</div></div>
-  <div class="foot"><span>Records per ${m.std}${m.std==="WA 0.1"?"":" cl 4 and 5"}</span><span>Generated ${new Date().toLocaleString()} · New World Laboratories Random Site Locator v${APP_VERSION}</span></div></section>`;
-  return h; }); }
+  <div class="foot"><span>${twoPg?"Page 1 of 2 · ":""}Records per ${m.std}${m.std==="WA 0.1"?"":" cl 4 and 5"}${twoPg?" · Lot plan on page 2":""}</span><span>Generated ${new Date().toLocaleString()} · New World Laboratories Random Site Locator v${APP_VERSION}</span></div></section>`;
+  h+=p2; return h; }); }
 function lotsJSON(list){ return JSON.stringify({app:"nwl-random-site-locator",version:APP_VERSION,lots:list}).replace(/</g,"\\u003c"); }
 function reportDoc(list){ return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(list.length>1?"Random sites – "+list.length+" lots":fileBase(list[0]))}</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Barlow:wght@400;600&family=IBM+Plex+Mono:wght@400;600&display=swap"><style>body{margin:0;background:#DDE5E4;padding:8mm 0}@media print{body{background:#fff;padding:0}}${REPORT_CSS}</style></head><body>${list.map(reportHTML).join("")}<script type="application/json" id="rsl-lots">${lotsJSON(list)}<\/script></body></html>`; }
 function vReport(){
   const self=!window.claude, pr=progress(S);
   return `<div class="rpbar noprint"><button class="btn small primary" data-act="savePDF" type="button">Save PDF</button><button class="btn small primary" data-act="saveReport" type="button">Save HTML</button><button class="btn small primary" data-act="print" type="button">Print</button><button class="btn small primary" data-act="csv" type="button">Sites .csv</button><button class="btn small primary" data-act="exportJob" type="button">Lot file</button><button class="btn small primary" data-act="nextLot" type="button">Next lot</button></div>
   <div class="report-host" id="rpHost"></div>
-  <section class="card">${inp("job.notes","Report notes",{area:1})}<p class="hint"><b>Save PDF</b> gives the one-page A4 report to file or email. <b>Save HTML</b> gives the same report as a web page that also carries the whole lot: import it in <b>Lots</b> to open the lot again and carry on. At the lab, open Lots to save all of today's reports at once.</p></section>`;
+  <section class="card">${inp("job.notes","Report notes",{area:1})}<p class="hint"><b>Save PDF</b> gives the two-page A4 report (workings, then the lot plan) to file or email. <b>Save HTML</b> gives the same report as a web page that also carries the whole lot: import it in <b>Lots</b> to open the lot again and carry on. At the lab, open Lots to save all of today's reports at once.</p></section>`;
 }
 function fillReport(){ const host=$("#rpHost"); if(!host) return; const sh=host.shadowRoot||host.attachShadow({mode:"open"}); sh.innerHTML=`<style>${REPORT_CSS}</style>`+reportHTML(S); fitReport(); }
-function fitReport(){ const host=$("#rpHost"); if(!host||!host.shadowRoot) return; const pg=host.shadowRoot.querySelector(".rp"); if(!pg) return; pg.style.zoom=""; const sc=Math.min(1,(host.clientWidth-16)/pg.offsetWidth); pg.style.zoom=sc<1?sc.toFixed(3):""; }
+// Keep page 1 on one A4 sheet: if it runs long (many sites plus MDD), tighten spacing in two steps.
+function fitPages(pages,host){ let tmp=null; if(host&&!host.offsetParent){ tmp=host.getAttribute("style")||""; host.setAttribute("style","display:block!important;position:absolute!important;left:-10000px;top:0;visibility:hidden"); }
+  const lim=297*96/25.4+1; pages.forEach(p=>{ p.classList.remove("dense","dense2"); if(p.classList.contains("p2")) return; if(p.offsetHeight>lim){ p.classList.add("dense"); if(p.offsetHeight>lim) p.classList.add("dense2"); } });
+  if(tmp!==null) host.setAttribute("style",tmp); }
+function fitReport(){ const host=$("#rpHost"); if(!host||!host.shadowRoot) return; const pgs=[...host.shadowRoot.querySelectorAll(".rp")]; if(!pgs.length) return; pgs.forEach(p=>p.style.zoom=""); fitPages(pgs); const sc=Math.min(1,(host.clientWidth-16)/pgs[0].offsetWidth); pgs.forEach(p=>p.style.zoom=sc<1?sc.toFixed(3):""); }
 
 /* ---------- render ---------- */
 let _dt=null;
 function scheduleDraw(){ clearTimeout(_dt); _dt=setTimeout(()=>{ const g=geometry(); if(g.errs.length) return; const d=curDraw();
-  if(!d) drawSites(S,""); else if(isStale()) drawSites(S,d.method!==S.method?"Method changed":"Number of sites changed"); else return;
+  if(!d) drawSites(S,""); else if(isStale()) drawSites(S,d.method!==S.method?"Method changed":"Number of sites changed");
+  else if(isNuke(S)&&mddK(S)&&mddK(S)<=d.N&&(!d.mdd||d.mdd.k!==mddK(S)||d.mdd.N!==d.N)) drawMDD(S,d,d.mdd?"Number of MDD samples changed":"");
+  else return;
   save(); if(step==="lot") refreshLot(); else render(); },900); }
 function render(){
   syncWidths(); scheduleDraw();
@@ -872,7 +944,7 @@ function nextLot(){
   flush(); const p=S, nj=blankJob();
   ["client","project","location","ticket","clientRef","date","tech","material","testType"].forEach(k=>nj.job[k]=p.job[k]);
   ["method","basis","delin","datum","exclJoint","exclEnd","n"].forEach(k=>nj[k]=p[k]);
-  nj.subset=JSON.parse(JSON.stringify(p.subset)); nj.qty={...p.qty,total:""};
+  nj.subset=JSON.parse(JSON.stringify(p.subset)); nj.mdd={k:(p.mdd&&p.mdd.k)||"3"}; nj.qty={...p.qty,total:""};
   nj.lanes=p.lanes.map(l=>({id:uid(),name:l.name,start:"",end:"",width:l.width,dOff:l.dOff}));
   if(p.photo){ nj.photo=p.photo; nj.photoW=p.photoW; nj.photoH=p.photoH; nj.cal=JSON.parse(JSON.stringify(p.cal)); }
   S=nj; jobs[S.id]=S; persist(S); closeSheet(); go("job");
@@ -919,6 +991,7 @@ document.addEventListener("click",e=>{
     case "constW": { const ln=S.lanes[i]; ln.width=(ln.widths[0]||{}).w||ln.width; ln.widths=[]; save(); render(); break; }
     case "addExcl": S.exclusions.push({id:uid(),from:"",to:"",lane:"all",reason:""}); save(); render(); break;
     case "delExcl": S.exclusions.splice(i,1); save(); render(); break;
+    case "repickMdd": { const d=curDraw(); if(drawMDD(S,d,"Re-picked")){ save(); refreshLot(); toast("New MDD samples picked"); } break; }
     case "draw": if(geometry().errs.length){ toast("Finish the lot details first."); break; }
       if(isStale()){ if(drawSites(S,curDraw().method!==S.method?"Method changed":"Number of sites changed")){ save(); render(); toast("Sites drawn"); } break; }
       if(!S.draws.length){ if(drawSites(S,"")){ save(); render(); toast("Sites drawn"); } break; }
@@ -936,31 +1009,38 @@ document.addEventListener("click",e=>{
     case "toDraw": go("lot"); break;
     case "nextLot": nextLot(); break;
     case "print": { preparePrint(); setTimeout(()=>window.print(),350); break; }
-    case "saveReport": flush(); saveFile(fileBase(S)+".html",reportDoc([S]),"text/html"); break;
-    case "savePDF": flush(); savePDF([S],fileBase(S)+".pdf",b); break;
-    case "savePDFSel": { const list=[...sel].map(x=>jobs[x]).filter(Boolean).sort((a,b)=>a.created.localeCompare(b.created)); if(!list.length) break; flush(); savePDF(list,"Random sites "+today()+" ("+list.length+" lots).pdf",b); break; }
+    case "saveReport": flush(); markSaved([S]); saveFile(fileBase(S)+".html",reportDoc([S]),"text/html"); break;
+    case "savePDF": flush(); markSaved([S]); savePDF([S],fileBase(S)+".pdf",b); break;
+    case "savePDFSel": { const list=[...sel].map(x=>jobs[x]).filter(Boolean).sort((a,b)=>a.created.localeCompare(b.created)); if(!list.length) break; flush(); markSaved(list); savePDF(list,"Random sites "+today()+" ("+list.length+" lots).pdf",b); break; }
     case "csv": saveFile(fileBase(S)+".csv",csv(),"text/csv"); break;
-    case "exportJob": saveFile(fileBase(S)+".json",JSON.stringify(S),"application/json"); break;
+    case "exportJob": markSaved([S]); saveFile(fileBase(S)+".json",JSON.stringify(S),"application/json"); break;
     case "newProject": { flush(); S=blankJob(); jobs[S.id]=S; persist(S); closeSheet(); go("job"); toast("New project started"); break; }
     case "openJob": flush(); S=jobs[b.dataset.id]; persist(S); closeSheet(); go(curDraw()?"lot":"job"); break;
-    case "askDel": pendingDelete=b.dataset.id; openSheet(); break;
-    case "noDel": pendingDelete=null; openSheet(); break;
+    case "askDel": pendingDelete=b.dataset.id; pendingClear=false; render(); break;
+    case "toggleLots": lotsOpen=!lotsOpen; pendingClear=false; pendingDelete=null; render(); break;
+    case "openSheet": pendingClear=false; openSheet(); break;
+    case "askClear": lotsOpen=true; pendingClear=true; pendingDelete=null; reShow(); break;
+    case "noClear": pendingClear=false; reShow(); break;
+    case "saveAllHTML": { flush(); const list=Object.values(jobs).sort((a,b)=>a.created.localeCompare(b.created)); markSaved(list); saveFile("Random sites all lots "+today()+".html",reportDoc(list),"text/html"); reShow(); toast("Saved. Import this file to bring the lots back."); break; }
+    case "yesClear": { Object.keys(jobs).forEach(id=>{ delete jobs[id]; removeStored(id); }); sel.clear(); pendingClear=false;
+      S=blankJob(); jobs[S.id]=S; persist(S); closeSheet(); go("job"); render(); toast("All lots cleared"); break; }
+    case "noDel": pendingDelete=null; render(); break;
     case "yesDel": { const id=pendingDelete; delete jobs[id]; sel.delete(id); removeStored(id); pendingDelete=null;
-      if(!jobs[S.id]){ const l=Object.values(jobs).sort((a,b)=>b.updated.localeCompare(a.updated)); S=l[0]||blankJob(); jobs[S.id]=S; persist(S); } openSheet(); render(); break; }
-    case "selDay": { const ids=b.dataset.ids.split(","), allOn=ids.every(x=>sel.has(x)); ids.forEach(x=>allOn?sel.delete(x):sel.add(x)); openSheet(); break; }
-    case "saveSel": { const list=[...sel].map(x=>jobs[x]).filter(Boolean).sort((a,b)=>a.created.localeCompare(b.created)); if(!list.length) break; flush();
+      if(!jobs[S.id]){ const l=Object.values(jobs).sort((a,b)=>b.updated.localeCompare(a.updated)); S=l[0]||blankJob(); jobs[S.id]=S; persist(S); } render(); break; }
+    case "selDay": { const ids=b.dataset.ids.split(","), allOn=ids.every(x=>sel.has(x)); ids.forEach(x=>allOn?sel.delete(x):sel.add(x)); render(); break; }
+    case "saveSel": { const list=[...sel].map(x=>jobs[x]).filter(Boolean).sort((a,b)=>a.created.localeCompare(b.created)); if(!list.length) break; flush(); markSaved(list);
       saveFile("Random sites "+today()+" ("+list.length+" lots).html",reportDoc(list),"text/html"); break; }
-    case "exportSel": { const list=[...sel].map(x=>jobs[x]).filter(Boolean); if(!list.length) break; saveFile("Random sites lots "+today()+".json",JSON.stringify({lots:list}),"application/json"); break; }
+    case "exportSel": { const list=[...sel].map(x=>jobs[x]).filter(Boolean); if(!list.length) break; markSaved(list); saveFile("Random sites lots "+today()+".json",JSON.stringify({lots:list}),"application/json"); break; }
     case "import": $("#fileImport").click(); break;
     case "closeSheet": closeSheet(); break;
     case "guide": { e.preventDefault(); openGuide(); break; }
     case "closeGuide": { const gh=$("#guideHost"); if(gh) gh.innerHTML=""; break; }
   }
 });
-document.addEventListener("change",e=>{ if(e.target.dataset.sel){ e.target.checked?sel.add(e.target.dataset.sel):sel.delete(e.target.dataset.sel); openSheet(); } });
+document.addEventListener("change",e=>{ if(e.target.dataset.sel){ e.target.checked?sel.add(e.target.dataset.sel):sel.delete(e.target.dataset.sel); render(); } });
 $("#btnBack").onclick=()=>{ const i=STEPS.findIndex(s=>s[0]===step); if(i>0) go(STEPS[i-1][0]); };
 $("#btnNext").onclick=()=>{ const i=STEPS.findIndex(s=>s[0]===step); if(i<STEPS.length-1) go(STEPS[i+1][0]); else nextLot(); };
-$("#btnJobs").onclick=()=>openSheet();
+
 
 const loadScript=src=>new Promise((res,rej)=>{ if(document.querySelector(`script[src="${src}"]`)){ res(); return; } const t=document.createElement("script"); t.src=src; t.onload=res; t.onerror=()=>rej(new Error("load")); document.head.appendChild(t); });
 async function savePDF(list,name,btn){
@@ -973,10 +1053,10 @@ async function savePDF(list,name,btn){
       document.body.appendChild(frame);
       const html=reportDoc(list).replace(/<script[\s\S]*?<\/script>/g,"").replace("</head>","<style>body{background:#fff!important;padding:0!important}.rp{box-shadow:none!important;margin:0 0 4mm!important}</style></head>");
       await new Promise((res,rej)=>{ frame.onload=res; frame.onerror=rej; frame.srcdoc=html; setTimeout(res,3000); });
-      doc=frame.contentDocument; pages=doc?[...doc.querySelectorAll(".rp")]:[]; if(!pages.length) throw new Error("frame");
+      doc=frame.contentDocument; pages=doc?[...doc.querySelectorAll(".rp")]:[]; if(!pages.length) throw new Error("frame"); fitPages(pages);
     }catch(e){ if(frame) frame.remove(); frame=null; doc=document;
       const box=document.createElement("div"); box.id="pdfBox"; box.style.cssText="position:fixed;left:-12000px;top:0;width:794px;background:#fff;z-index:-1";
-      box.innerHTML=`<style>${REPORT_CSS}.rp{box-shadow:none!important;margin:0!important}</style>`+list.map(reportHTML).join(""); document.body.appendChild(box); pages=[...box.querySelectorAll(".rp")]; }
+      box.innerHTML=`<style>${REPORT_CSS}.rp{box-shadow:none!important;margin:0!important}</style>`+list.map(reportHTML).join(""); document.body.appendChild(box); pages=[...box.querySelectorAll(".rp")]; fitPages(pages); }
     await new Promise(r=>setTimeout(r,250)); if(doc.fonts&&doc.fonts.ready) await doc.fonts.ready;
     const pdf=new window.jspdf.jsPDF({orientation:"p",unit:"mm",format:"a4",compress:true});
     for(let i=0;i<pages.length;i++){ const cv=await window.html2canvas(pages[i],{scale:2,backgroundColor:"#ffffff",useCORS:true,logging:false});
@@ -991,8 +1071,8 @@ async function savePDF(list,name,btn){
 function fileBase(j=S){ return ["Random sites",j.job.lotNo||j.job.ticket||"lot",j.job.date].filter(Boolean).join(" ").replace(/[\\/:*?"<>|]/g,"-"); }
 function csv(){ const d=curDraw(); if(!d) return "No sites drawn\n"; const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
   if(d.basis==="qty") return ["Sample,Random r,Take at ("+S.qty.unit+"),Status",...d.sites.map(s=>[s.no,s.r.toFixed(4),s.val.toFixed(2),(S.field[s.no]||{}).status||""].join(","))].join("\n");
-  const rows=[["Lot","Site","Sub-lot","Run","r1","Chainage exact",posLabel()+" set-out","r_w","Lot width (m)","Measured width (m)","Wn (m)","From near edge (m)","From datum (m)","From near edge set-out (m)","From datum set-out (m)"]];
-  d.sites.forEach(s=>{ const f=S.field[s.no]||{}, e=eff(s,f), so=setOff(s,f), Wn=isFinite(num(f.measW))?Math.max(0,num(f.measW)-2*(num(S.exclJoint)||0)):s.Wn; rows.push([S.job.lotNo,s.no,s.stratum||"",s.laneName,s.rl.toFixed(4),s.ch.toFixed(3),fmtPos(siteCh(s)),s.rw.toFixed(4),s.W.toFixed(2),f.measW||"",Wn.toFixed(3),e.offL.toFixed(3),e.offD.toFixed(3),so.e.toFixed(1),so.d.toFixed(1)]); });
+  const rows=[["Lot","Site","Sub-lot","Run","r1","Chainage exact",posLabel()+" set-out","r_w","Lot width (m)","Measured width (m)","Wn (m)","From run edge (m)","Offset (m)","From run edge set-out (m)","Offset set-out (m)","MDD sample"]];
+  d.sites.forEach(s=>{ const f=S.field[s.no]||{}, e=eff(s,f), so=setOff(s,f), Wn=isFinite(num(f.measW))?Math.max(0,num(f.measW)-2*(num(S.exclJoint)||0)):s.Wn; rows.push([S.job.lotNo,s.no,s.stratum||"",s.laneName,s.rl.toFixed(4),s.ch.toFixed(3),fmtPos(siteCh(s)),s.rw.toFixed(4),s.W.toFixed(2),f.measW||"",Wn.toFixed(3),e.offL.toFixed(3),e.offD.toFixed(3),so.e.toFixed(1),so.d.toFixed(1),isMdd(S,d,s.no)?"MDD":""]); });
   return rows.map(r=>r.map(q).join(",")).join("\n"); }
 async function saveFile(name,data,mime){
   if(window.claude&&window.claude.use){ const dl=await window.claude.use("downloads").catch(()=>null);
@@ -1027,27 +1107,35 @@ $("#fileImport").onchange=async e=>{ let n=0; for(const f of e.target.files){ tr
   e.target.value=""; if(n){ closeSheet(); go("lot"); toast(n+" lot"+(n>1?"s":"")+" imported"); } else toast("No new lots found in that file."); };
 
 /* lots sheet */
-function openSheet(){
+function openSheet(){ lotsOpen=true; if(step!=="job") go("job"); else render(); setTimeout(()=>{ const c=$("#lotsCard"); if(c) c.scrollIntoView({block:"start",behavior:"smooth"}); },60); }
+function lotsHTML(){
   const list=Object.values(jobs).sort((a,b)=>(b.job.date||"").localeCompare(a.job.date||"")||b.updated.localeCompare(a.updated));
   const days={}; list.forEach(x=>{ (days[x.job.date||"No date"]=days[x.job.date||"No date"]||[]).push(x); });
-  $("#sheetHost").innerHTML=`<div class="scrim" id="scrim"><div class="sheet"><div class="row"><h2 style="flex:1">Lots on this phone</h2><button class="btn small ghost" data-act="closeSheet" type="button">Close</button></div>
-  <div class="row"><button class="btn primary" data-act="nextLot" type="button">Next lot, same job</button><button class="btn" data-act="newProject" type="button">New job</button><button class="btn ghost" data-act="import" type="button">Import</button></div>
-  <p class="hint">Every lot saves on this phone as you go, with or without signal. Back at the lab, tick the lots and save their reports in one PDF (and HTML to reopen later). Lots stay until you delete them; clearing the browser's data also clears them.</p>
-  <p class="hint" style="font-size:.8rem">App version ${APP_VERSION}</p>
+  const un=unsavedLots().length, open=lotsOpen||pendingClear||!!pendingDelete;
+  const head=`<div class="row"><div style="flex:1;min-width:200px"><h2>Lots on this phone</h2><p class="hint">${list.length} lot${list.length===1?"":"s"} saved on this phone${un?` · <b>${un} not saved as PDF or HTML</b>`:""}. Only this phone sees them.</p></div>
+    <button class="btn primary" data-act="nextLot" type="button">Next lot</button><button class="btn" data-act="toggleLots" type="button" aria-expanded="${open}">${open?"Hide lots":"Show lots"}</button></div>`;
+  if(!open) return head;
+  return head+`<div class="row"><button class="btn small" data-act="newProject" type="button">New job</button><button class="btn small ghost" data-act="import" type="button">Import</button><button class="btn small ghost danger" data-act="askClear" type="button">Clear all</button><span class="hint" style="margin-left:auto;font-size:.8rem">v${APP_VERSION}</span></div>
+  ${pendingClear?clearBoxHTML():""}
   ${sel.size?`<div class="row" style="background:var(--accent-soft);padding:8px;border-radius:8px"><b style="flex:1">${sel.size} selected</b><button class="btn small primary" data-act="savePDFSel" type="button">Save PDF</button><button class="btn small" data-act="saveSel" type="button">Save HTML</button><button class="btn small" data-act="exportSel" type="button">Lot files</button></div>`:""}
-  <div class="joblist">${Object.entries(days).map(([day,xs])=>`<div class="row"><span class="daylabel" style="flex:1">${esc(day===today()?"Today":day)}</span><button class="btn small ghost" data-act="selDay" data-ids="${xs.map(x=>x.id).join(",")}" type="button">Select all</button></div>
+  <div class="joblist lotscroll">${Object.entries(days).map(([day,xs])=>`<div class="row"><span class="daylabel" style="flex:1">${esc(day===today()?"Today":day)}</span><button class="btn small ghost" data-act="selDay" data-ids="${xs.map(x=>x.id).join(",")}" type="button">Select all</button></div>
    ${xs.map(x=>{ const pr=progress(x); return `<div class="job ${x.id===S.id?"cur":""}"><input type="checkbox" data-sel="${x.id}" ${sel.has(x.id)?"checked":""} aria-label="Select lot"><div><b>Lot ${esc(x.job.lotNo||"–")} · ${esc(x.job.project||x.job.client||"Untitled")}</b><small>${esc(METHODS[x.method].title)} · ${pr.n?pr.n+" sites":"not drawn"}</small></div>
    <button class="btn small" data-act="openJob" data-id="${x.id}" type="button">Open</button><button class="btn small ghost" data-act="askDel" data-id="${x.id}" type="button">Delete</button></div>
-   ${pendingDelete===x.id?`<div class="confirm"><b>Delete lot ${esc(x.job.lotNo||"")} from this phone?</b><span>Save its report first if the lab needs it.</span><div class="row"><button class="btn small" data-act="noDel" type="button">Keep</button><button class="btn small dark" data-act="yesDel" type="button">Delete</button></div></div>`:""}`; }).join("")}`).join("")}</div></div></div>`;
+   ${pendingDelete===x.id?`<div class="confirm"><b>Delete lot ${esc(x.job.lotNo||"")} from this phone?</b><span>Save its report first if the lab needs it.</span><div class="row"><button class="btn small" data-act="noDel" type="button">Keep</button><button class="btn small dark" data-act="yesDel" type="button">Delete</button></div></div>`:""}`; }).join("")}`).join("")}</div>`;
 }
+function clearBoxHTML(){ const n=Object.keys(jobs).length, un=unsavedLots(); return `<div class="confirm"><b>Are you sure you want to clear all ${n} lot${n===1?"":"s"} from this phone?</b>
+    <span>Have you saved your data? Cleared lots can't be recovered.</span>
+    ${un.length?`<span><b>${un.length} lot${un.length===1?" hasn't":"s haven't"} been saved</b> as a PDF or HTML since the last change: ${un.map(x=>"Lot "+esc(x.job.lotNo||"–")).join(", ")}.</span>`:`<span>All drawn lots have been saved as a PDF or HTML.</span>`}
+    <div class="row"><button class="btn small" data-act="noClear" type="button">Cancel</button><button class="btn small primary" data-act="saveAllHTML" type="button">Save all as HTML first</button><button class="btn small dark" data-act="yesClear" type="button">Clear all</button></div></div>`; }
+const reShow=()=>render();
 function openGuide(){ let gh=$("#guideHost"); if(!gh){ gh=document.createElement("div"); gh.id="guideHost"; document.body.appendChild(gh); }
   gh.innerHTML=`<div class="gsheet" role="dialog" aria-label="Field guide"><div class="gbar"><b>Field guide</b><a class="btn small ghost" href="guide.html" target="_blank" rel="noopener">Open in new tab</a><button class="btn small dark" data-act="closeGuide" type="button">Close</button></div><iframe src="guide.html" title="Field guide"></iframe></div>`; }
-function closeSheet(){ pendingDelete=null; $("#sheetHost").innerHTML=""; }
+function closeSheet(){ pendingDelete=null; pendingClear=false; $("#sheetHost").innerHTML=""; }
 
 let _rw=window.innerWidth; window.addEventListener("resize",()=>{ if(step==="report") fitReport(); if(Math.abs(window.innerWidth-_rw)>40&&(step==="lot"||step==="draw")){ _rw=window.innerWidth; if(step==="lot") refreshLot(); else render(); } });
 // Whatever starts printing (the Print button, Ctrl+P, the phone's Share > Print), print the full report, never the screen.
 function preparePrint(){ flush(); let pa=$("#printArea"); if(!pa){ pa=document.createElement("div"); pa.id="printArea"; document.body.appendChild(pa); }
-  const root=pa.shadowRoot||pa.attachShadow({mode:"open"}); root.innerHTML=`<style>${REPORT_CSS}</style>`+reportHTML(S); document.body.classList.add("printing"); }
+  const root=pa.shadowRoot||pa.attachShadow({mode:"open"}); root.innerHTML=`<style>${REPORT_CSS}</style>`+reportHTML(S); fitPages([...root.querySelectorAll(".rp")],pa); document.body.classList.add("printing"); }
 window.addEventListener("beforeprint",()=>{ if(!document.body.classList.contains("printing")) preparePrint(); });
 if(window.matchMedia){ try{ window.matchMedia("print").addEventListener("change",m=>{ if(m.matches&&!document.body.classList.contains("printing")) preparePrint(); }); }catch(e){} }
 window.addEventListener("afterprint",()=>{ document.body.classList.remove("printing"); const pa=$("#printArea"); if(pa&&pa.shadowRoot) pa.shadowRoot.innerHTML=""; });

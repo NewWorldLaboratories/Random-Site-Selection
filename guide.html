@@ -130,16 +130,17 @@ svg .ar{stroke:var(--muted);stroke-width:1.5} svg .arh{fill:var(--muted)} svg .s
   <section id="lot">
     <h2><span class="n">2</span>Lot &amp; sites</h2>
     <ul>
-      <li>Add runs <b>in the order laid</b>: start, end, width, and near edge from datum (0 for the first).</li>
+      <li>Add runs <b>in the order laid</b>: start, end, width, and near edge offset (0 for the first).</li>
       <li>Width changes? <span class="ui">Width changes along the run</span>. Soils: one run, length × width.</li>
       <li>Can't test somewhere? <span class="ui">Add excluded zone</span>.</li>
-      <li>Set out each site's <b>chainage</b> and <b>offset from datum</b>. Measured a different width? Type it in the Width column.</li>
+      <li>Nuking? Enter the number of <b>MDD samples</b>. The app picks one site at random from each group of neighbouring sites (e.g. one from 1–3, 4–6 and 7–9) and marks them MDD.</li>
+      <li>Set out each site's <b>chainage</b> and <b>offset</b>. Measured a different width? Type it in the Width column.</li>
     </ul>
         <div class="fig">
-      <svg viewBox="0 0 680 290" role="img" aria-label="Plan view of two lanes showing the datum edge, near edge from datum and site offsets">
+      <svg viewBox="0 0 680 290" role="img" aria-label="Plan view of two lanes showing the line offsets are measured from, near edge offsets and site offsets">
         <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="arh"/></marker>
         <marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#FFFFFF"/></marker></defs>
-        <text x="200" y="48" class="t">Datum: left-hand edge of seal</text>
+        <text x="200" y="48" class="t">Offsets from: left-hand edge of seal</text>
         <rect x="200" y="62" width="460" height="142" class="road"/>
         <line x1="200" y1="62" x2="660" y2="62" class="datum"/>
         <rect x="200" y="62" width="460" height="6" class="mk"/>
@@ -149,7 +150,7 @@ svg .ar{stroke:var(--muted);stroke-width:1.5} svg .arh{fill:var(--muted)} svg .s
         <text x="12" y="92" class="t">Lane 1 · 3.5 m</text><text x="12" y="110" class="tm">near edge 0 m</text>
         <text x="12" y="164" class="t">Lane 2 · 3.6 m</text><text x="12" y="182" class="tm">near edge 3.5 m</text>
         <line x1="420" y1="64" x2="420" y2="167" class="dim" marker-start="url(#aw)" marker-end="url(#aw)"/>
-        <text x="410" y="100" class="tw" text-anchor="end">5.07 m from datum</text>
+        <text x="410" y="100" class="tw" text-anchor="end">5.07 m offset</text>
         <line x1="470" y1="134" x2="470" y2="167" class="dim" marker-start="url(#aw)" marker-end="url(#aw)"/>
         <text x="480" y="160" class="tw">1.57 m from lane edge</text>
         <circle cx="445" cy="168" r="11" class="site"/><text x="445" y="172" text-anchor="middle" style="font:600 11px var(--f-mono);fill:#FFFFFF">6</text>
@@ -168,7 +169,8 @@ svg .ar{stroke:var(--muted);stroke-width:1.5} svg .arh{fill:var(--muted)} svg .s
 
   <section id="report">
     <h2><span class="n">4</span>Report</h2>
-    <p>One A4 page with all workings. <b>Save PDF</b> to file it; <b>Save HTML</b> if you may need to reopen the lot (import it in <span class="ui">Lots</span>).</p>
+    <p>Two A4 pages: workings, then a labelled lot plan. <b>Save PDF</b> to file it; <b>Save HTML</b> if you may need to reopen the lot (<span class="ui">Import</span> under <span class="ui">Lots on this phone</span>, page 1).</p>
+    <p><b>Lots on this phone</b> (page 1, under the guide; tap <span class="ui">Show lots</span>): open, start the next lot, tick lots to save together, delete or <b>Clear all</b>. Each phone keeps its own lots.</p>
   </section>
 
   <section id="rules">
@@ -188,7 +190,7 @@ svg .ar{stroke:var(--muted);stroke-width:1.5} svg .arh{fill:var(--muted)} svg .s
     </tbody></table></div>
   </section>
 
-  <footer>New World Laboratories · Random Site Locator · v1.1.9</footer>
+  <footer>New World Laboratories · Random Site Locator · v1.2.9</footer>
 </main>
 </body>
 </html>
