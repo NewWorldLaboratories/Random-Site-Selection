@@ -75,6 +75,9 @@ Have the lab's quality manager check the app against the standards and the lab's
 
 ## Changes
 
+- **1.3.2**: Lot plan callout boxes sized to fit their chainage/SLK and offset text.
+- **1.3.1**: Save PDF now saves two files at once: the full report and a separate "Site map" PDF (lot plan page only) for the client. Ticked lots give one combined report and one combined maps file. "Map PDF only" re-saves just the map.
+- **1.3.0**: Draw record removed from the report. Each report page always fits on one A4 sheet (the content shrinks if it has to; PDF pages are never split). New "Map PDF (for client)" button saves just the lot plan page; "Maps PDF" for ticked lots.
 - **1.2.9**: "Datum" wording replaced: offsets are measured from the "Offsets measured from" line; columns read Offset (m) and From run edge (m).
 - **1.2.8**: "Ch exact" column removed from the report; set-out chainage = from ± into, to the nearest metre. Page 1 tightens its spacing automatically so it stays on one A4 page with many sites.
 - **1.2.7**: MDD selection on the report explained as five numbered steps matching the table columns, with a worked check of group 1.
